@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kelola Lokasi | Admin Rumah Luka Mojosari</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-responsive.css">
+    <script src="../js/components.js" defer></script>
+</head>
+<body>
+    <p id="auth-status" role="status">Memeriksa akses admin...</p>
+    <div id="admin-shell" hidden>
+        <!-- Admin Header -->
+        <div id="admin-header"></div>
+        <main>
+            <!-- Judul Halaman -->
+            <h1>Kelola Lokasi</h1>
+            <p>Perbarui informasi lokasi klinik.</p>
+            <div class="map-preview"><iframe id="map-preview" title="Preview lokasi klinik" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+            <!-- Informasi Lokasi -->
+            <form id="location-form" class="admin-card">
+                <h2>Informasi Lokasi</h2>
+                <label for="address">Alamat</label>
+                <div class="field"><img src="../assets/icons/lokasi-map.png" alt=""><textarea id="address" rows="4" required></textarea></div>
+                <label for="phone">Nomor Telepon</label>
+                <div class="field"><img src="../assets/icons/lokasi-phone.png" alt=""><input id="phone" type="tel" required></div>
+                <label for="openingHours">Jam Operasional</label>
+                <div class="field"><img src="../assets/icons/lokasi-clock.png" alt=""><input id="openingHours" required></div>
+                <label for="mapsUrl">Link Google Maps</label>
+                <div class="field"><img src="../assets/icons/admin-web.png" alt=""><input id="mapsUrl" type="url" required></div>
+                <label for="mapsEmbedUrl">Link Embed Google Maps</label>
+                <div class="field"><img src="../assets/icons/admin-web.png" alt=""><input id="mapsEmbedUrl" type="url" required></div>
+                <p id="location-status" role="status"></p>
+                <button class="primary" type="submit"><img src="../assets/icons/admin-simpan.png" alt="">Simpan Perubahan</button>
+            </form>
+        </main>
+        <!-- Admin Navigation -->
+        <div id="admin-navigation"></div>
+    </div>
+</body>
+</html>
