@@ -1,8 +1,7 @@
-/*fonts*/
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+/* Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
-
-/*VARIABLES */
+/* Variables */
 :root {
     --teal: #11696b;
     --green: #175644;
@@ -12,9 +11,7 @@
     --soft: #e1eee8;
 }
 
-
-/*GLOBAL*/
-
+/* Global */
 * {
     box-sizing: border-box;
 }
@@ -24,7 +21,7 @@ body {
     width: 100%;
     background: #ffffff;
     color: var(--ink);
-    font-family: 'Poppins', Arial, sans-serif;
+    font-family: "Poppins", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -84,11 +81,7 @@ main {
     padding: 24px 20px 32px;
 }
 
-
-/* ========================================
-   HEADER
-======================================== */
-
+/* Header */
 .header {
     width: 100%;
     background: #ffffff;
@@ -99,14 +92,11 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     width: 100%;
     max-width: 1200px;
     min-height: 64px;
-
     margin: 0 auto;
     padding: 12px 20px;
-
     position: relative;
 }
 
@@ -145,22 +135,17 @@ main {
     height: 18px;
 }
 
-
-/*NAVIGATION */
-
+/* Navigation */
 nav {
     position: absolute;
     top: 100%;
     left: 20px;
     right: 20px;
-
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 12px;
-
     padding: 10px;
     z-index: 100;
-
     box-shadow: 0 12px 24px #173d2d15;
 }
 
@@ -176,9 +161,7 @@ nav a[aria-current="page"] {
     color: var(--green);
 }
 
-
-/*PROFIL - HEADING */
-
+/* Profil - Heading */
 .heading {
     width: 100%;
     max-width: 650px;
@@ -188,15 +171,11 @@ nav a[aria-current="page"] {
 
 .tag {
     display: inline-block;
-
     background: var(--soft);
     color: var(--green);
-
     padding: 4px 14px;
     margin-bottom: 12px;
-
     border-radius: 20px;
-
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 1px;
@@ -207,16 +186,12 @@ nav a[aria-current="page"] {
     margin-top: 12px;
 }
 
-
-/*PROFIL - ABOUT */
-
+/* Profil - About */
 .about {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-
     text-align: center;
-
     margin-bottom: 48px;
 }
 
@@ -228,7 +203,6 @@ nav a[aria-current="page"] {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-
     object-fit: cover;
     border-radius: 20px;
 }
@@ -242,11 +216,7 @@ nav a[aria-current="page"] {
     font-size: 14px;
 }
 
-
-/* ========================================
-   PROFIL - KEUNGGULAN & KOMITMEN
-======================================== */
-
+/* Profil - Keunggulan & Komitmen */
 .group {
     margin: 48px 0;
     text-align: center;
@@ -266,16 +236,12 @@ nav a[aria-current="page"] {
     display: flex;
     align-items: center;
     gap: 14px;
-
     width: 100%;
     min-width: 0;
-
     padding: 20px;
-
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 18px;
-
     text-align: left;
 }
 
@@ -300,25 +266,17 @@ nav a[aria-current="page"] {
     margin-top: 4px;
 }
 
-
-/* ========================================
-   CTA
-======================================== */
-
+/* Cta */
 .cta {
     width: 100%;
-
     padding: 28px 24px;
     margin-top: 24px;
-
     background-color: var(--teal);
-    background-image: url('../assets/icons/cta-banner.png');
+    background-image: url("../assets/icons/cta-banner.png");
     background-repeat: no-repeat;
     background-position: right top;
     background-size: 100px auto;
-
     border-radius: 24px;
-
     color: #ffffff;
 }
 
@@ -337,15 +295,11 @@ nav a[aria-current="page"] {
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     width: 100%;
     min-height: 48px;
-
     padding: 12px 14px;
-
     border: 1px solid transparent;
     border-radius: 30px;
-
     font-size: 13px;
     font-weight: 500;
     text-align: center;
@@ -356,15 +310,10 @@ nav a[aria-current="page"] {
     color: var(--green);
 }
 
-
-/* ========================================
-   FOOTER
-======================================== */
-
+/* Footer */
 footer {
     width: 100%;
     padding: 32px 24px;
-
     background: var(--teal);
     color: #ffffff;
 }
@@ -372,7 +321,6 @@ footer {
 .footer-inner {
     width: 100%;
     max-width: 1200px;
-
     margin: 0 auto;
 }
 
@@ -380,7 +328,6 @@ footer {
     display: flex;
     align-items: center;
     gap: 18px;
-
     margin-bottom: 28px;
     color: #c7e0df;
 }
@@ -408,9 +355,7 @@ address p {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-
     margin: 12px 0;
-
     color: #c7e0df;
     font-size: 13px;
     overflow-wrap: anywhere;
@@ -433,14 +378,8 @@ footer hr {
     font-size: 11px;
 }
 
-
-/* ========================================
-   RESPONSIVE - TABLET
-   768px ke atas
-======================================== */
-
+/* Responsive - Tablet 768Px Ke Atas */
 @media (min-width: 768px) {
-
     main {
         padding: 40px 32px;
     }
@@ -457,7 +396,6 @@ footer hr {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
         gap: 32px;
-
         text-align: left;
     }
 
@@ -479,16 +417,9 @@ footer hr {
     }
 }
 
-
-/* ========================================
-   RESPONSIVE - DESKTOP
-   1024px ke atas
-======================================== */
-
+/* Responsive - Desktop 1024Px Ke Atas */
 @media (min-width: 1024px) {
-
     /* Global */
-
     main {
         padding: 48px 40px;
     }
@@ -505,9 +436,7 @@ footer hr {
         font-size: 16px;
     }
 
-
     /* Header */
-
     .nav-wrap {
         min-height: 88px;
         padding: 16px 40px;
@@ -517,9 +446,7 @@ footer hr {
         width: 120px;
     }
 
-
     /* Profil Heading */
-
     .heading {
         margin-bottom: 56px;
     }
@@ -532,14 +459,11 @@ footer hr {
         font-size: 17px;
     }
 
-
     /* Profil About */
-
     .about {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
         gap: 48px;
-
         margin-bottom: 64px;
     }
 
@@ -547,9 +471,7 @@ footer hr {
         font-size: 15px;
     }
 
-
-    /* Keunggulan dan Komitmen */
-
+    /* Keunggulan Dan Komitmen */
     .group {
         margin: 64px 0;
     }
@@ -566,7 +488,6 @@ footer hr {
     .feature {
         flex-direction: column;
         align-items: flex-start;
-
         padding: 28px;
         gap: 16px;
     }
@@ -580,14 +501,11 @@ footer hr {
         font-size: 14px;
     }
 
-
-    /* CTA */
-
+    /* Cta */
     .cta {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-
         column-gap: 40px;
         padding: 40px;
     }
@@ -603,16 +521,12 @@ footer hr {
     .cta .button {
         grid-column: 2;
         grid-row: 1 / 3;
-
         justify-self: end;
         max-width: 320px;
-
         font-size: 14px;
     }
 
-
     /* Footer */
-
     footer {
         padding: 48px 40px 32px;
     }
@@ -631,5 +545,307 @@ footer hr {
 
     .copyright {
         font-size: 12px;
+    }
+}
+
+/* Beranda */
+.hero {
+    display: grid;
+    gap: 24px;
+}
+
+.hero h1 {
+    font-size: 34px;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.hero p {
+    margin: 24px 0;
+    font-size: 16px;
+}
+
+.primary {
+    background: var(--teal);
+    color: white;
+}
+
+.outline {
+    background: white;
+    color: var(--green);
+    border-color: #cdd9d3;
+}
+
+.hero .button + .button {
+    margin-top: 12px;
+}
+
+.hero .visual {
+    aspect-ratio: 1.06;
+}
+
+.hero + .features {
+    margin: 54px 0 48px;
+}
+
+.page-beranda .about .button {
+    margin-top: 24px;
+    border-color: var(--green);
+}
+
+/* Layanan */
+.services {
+    display: grid;
+    gap: 18px;
+}
+
+.service-card, .form-card {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 14px 30px #183e2910;
+    background: white;
+}
+
+.service-card .visual {
+    border-radius: 0;
+    aspect-ratio: 1.45;
+}
+
+.service-card > div {
+    padding: 24px;
+}
+
+.service-card h2 {
+    font-size: 20px;
+    margin: 12px 0 7px;
+}
+
+/* Reservasi */
+.form-card {
+    padding: 22px;
+    max-width: 560px;
+    margin: auto;
+}
+
+.form-card h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+form {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 18px 0 6px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #cdd9d3;
+    border-radius: 12px;
+    min-height: 53px;
+    padding: 0 14px;
+}
+
+.field input, .field select {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: white;
+    color: var(--muted);
+    padding: 12px 0;
+    font: inherit;
+    font-size: 16px;
+}
+
+.field:focus-within {
+    outline: 2px solid var(--teal);
+}
+
+form .button {
+    margin-top: 22px;
+    border-radius: 10px;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        align-items: center;
+        gap: 32px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero .button {
+        max-width: 340px;
+    }
+
+    .services {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .services {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+/* Google Testimoni */
+.page-testimoni .google-reviews {
+    width: 100%;
+    min-width: 0;
+    margin: 24px auto 32px;
+}
+
+/* Google Maps Dan Kontak */
+.page-lokasi .location-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.page-lokasi .map-container {
+    width: 100%;
+    min-width: 0;
+    height: 320px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.page-lokasi .map-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.page-lokasi .location-info {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: white;
+}
+
+.page-lokasi .location-info h2 {
+    margin-bottom: 24px;
+}
+
+.page-lokasi .location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.page-lokasi .location-icon {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.page-lokasi .location-item > div {
+    min-width: 0;
+}
+
+.page-lokasi .location-item p {
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.page-lokasi .location-info .button {
+    margin-top: 24px;
+}
+
+/* Reservasi */
+.page-reservasi .form-card {
+    padding: 21px;
+}
+
+.page-reservasi .form-card h2 {
+    font-size: 18px;
+}
+
+.page-reservasi .field .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.page-reservasi form .button {
+    min-height: 52px;
+    font-size: 15px;
+}
+
+.page-reservasi form .button .icon {
+    width: 30px;
+    height: 30px;
+}
+
+/* Mobile 360Px */
+@media (max-width: 360px) {
+    .page-lokasi .map-container {
+        height: 280px;
+    }
+
+    .page-lokasi .location-info {
+        padding: 20px;
+    }
+
+    .page-lokasi .location-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .page-lokasi .map-container {
+        height: 420px;
+    }
+
+    .page-testimoni .google-reviews {
+        margin: 32px auto 40px;
+    }
+
+    .page-reservasi .form-card {
+        padding: 32px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .page-lokasi .location-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .page-lokasi .map-container {
+        height: 100%;
+        min-height: 420px;
+    }
+
+    .page-lokasi .location-info {
+        padding: 28px;
+    }
+
+    .page-testimoni .google-reviews {
+        margin: 40px auto 56px;
     }
 }
