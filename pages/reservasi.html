@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <title>Reservasi | Rumah Luka Mojosari</title>
+        <link href="../css/style.css" rel="stylesheet">
+        <script defer src="../js/components.js"></script>
+        <script defer src="../js/reservation.js"></script>
+    </head>
+    <body class="page-reservasi">
+
+        <!-- Header -->
+        <div id="header"></div>
+        <main>
+
+            <!-- Judul Halaman -->
+            <section class="heading">
+                <span class="tag">RESERVASI</span>
+                <h1>Reservasi Perawatan</h1>
+                <p>Ajukan janji perawatan dengan mudah di sini.</p>
+            </section>
+
+            <!-- Formulir Reservasi -->
+            <section class="form-card">
+                <h2>Formulir Reservasi</h2>
+                <p>Untuk mengajukan janji, silakan lengkapi formulir di bawah ini.</p>
+                <form id="reservation-form">
+                    <label for="name">Nama Lengkap</label>
+                    <div class="field">
+                        <img alt="" class="icon" src="../assets/icons/reservasi-user.png">
+                        <input autocomplete="name" id="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <label for="phone">Nomor WhatsApp</label>
+                    <div class="field">
+                        <img alt="" class="icon" src="../assets/icons/reservasi-phone.png">
+                        <input autocomplete="tel" id="phone" placeholder="Contoh: 0812 3456 7890" required type="tel">
+                    </div>
+                    <label for="date">Tanggal Perawatan</label>
+                    <div class="field">
+                        <img alt="" class="icon" src="../assets/icons/reservasi-tanggal.png">
+                        <input id="date" required type="date">
+                    </div>
+                    <label for="time">Waktu Perawatan</label>
+                    <div class="field">
+                        <select id="time" required>
+                            <option value="">Pilih waktu</option>
+                            <option>16:00 WIB</option>
+                            <option>17:00 WIB</option>
+                            <option>18:00 WIB</option>
+                            <option>19:00 WIB</option>
+                            <option>20:00 WIB</option>
+                        </select>
+                    </div>
+                    <label for="service">Layanan Perawatan</label>
+                    <div class="field">
+                        <img alt="" class="icon" src="../assets/icons/reservasi-layanan.png">
+                        <select id="service" required>
+                            <option value="">Pilih layanan</option>
+                            <option>Luka Gangren</option>
+                            <option>Luka Dicubitus</option>
+                            <option>Luka Pasca Operasi</option>
+                            <option>Luka Kanker</option>
+                            <option>Luka Bakar</option>
+                            <option>Luka Pasca Amputasi</option>
+                            <option>Luka Kecelakaan</option>
+                        </select>
+                    </div>
+                    <button class="button outline" type="submit">
+                        <img alt="" class="icon" src="../assets/images/navbar-whatsapp.png">
+                        WhatsApp Now
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <div id="footer"></div>
+    </body>
+</html>
