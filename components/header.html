@@ -1,27 +1,17 @@
-<header id="site-header">
-    <a href="index.html">
-        <img src="assets/images/logo.png"
-             alt="Rumah Luka Mojosari"
-             class="logo">
-    </a>
-
-    <div class="header-actions">
-        <a href="https://wa.me/6281330694146">
-            <img src="assets/icons/whatsapp.png"
-                 alt="WhatsApp">
-        </a>
-
-        <button id="menu-toggle">
-            <img src="assets/icons/menu.png"
-                 alt="Menu">
-        </button>
+<header class="header">
+    <div class="nav-wrap">
+        <a href="index.html"><img class="logo" src="assets/images/navbar-logo.png" alt="Rumah Luka Mojosari"></a>
+        <div class="actions">
+            <a data-whatsapp href="https://wa.me/6281330694146"><img class="icon" src="assets/images/navbar-whatsapp.png" alt="WhatsApp"></a>
+            <button id="menu-toggle" aria-label="Menu" aria-expanded="false"><img class="icon" src="assets/images/navbar-menu.png" alt=""></button>
+        </div>
+        <nav id="navigation" hidden>
+            <a href="index.html">Beranda</a>
+            <a href="pages/profil.html">Profil</a>
+            <a href="pages/layanan.html">Layanan</a>
+            <a href="pages/testimoni.html">Testimoni</a>
+            <a href="pages/reservasi.html">Reservasi</a>
+            <a href="pages/lokasi.html">Lokasi</a>
+        </nav>
     </div>
 </header>
-
-<nav id="navigation" hidden>
-    <a href="index.html">Beranda</a>
-    <a href="profil.html">Profil</a>
-    <a href="layanan.html">Layanan</a>
-    <a href="testimoni.html">Testimoni</a>
-    <a href="reservasi.html">Reservasi</a>
-</nav>
