@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validService() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.description is string
+        && d.order is int
+        && d.isActive is bool;
+    }
+
+    function validTestimonial() {
+      let d = request.resource.data;
+      return d.displayName is string && d.displayName.size() > 0
+        && d.message is string && d.message.size() > 0
+        && d.isPublished is bool
+        && d.createdAt is timestamp;
+    }
+
+    function validLocation() {
+      let d = request.resource.data;
+      return d.name is string
+        && d.whatsapp is string && d.whatsapp.matches('^62[0-9]{8,13}$');
+    }
+
+    // Layanan: publik boleh baca, hanya admin yang boleh mengubah
+    match /services/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validService();
+      allow delete: if isAdmin();
+    }
+
+    // Testimoni: publik hanya melihat yang terbit, admin melihat semuanya
+    match /testimonials/{id} {
+      allow read: if resource.data.isPublished == true || isAdmin();
+      allow create, update: if isAdmin() && validTestimonial();
+      allow delete: if isAdmin();
+    }
+
+    // Lokasi dan kontak
+    match /location/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validLocation();
+      allow delete: if isAdmin();
+    }
+
+    // Daftar admin: hanya bisa membaca dokumennya sendiri, tidak bisa diubah dari website
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Selain yang di atas: ditolak
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
