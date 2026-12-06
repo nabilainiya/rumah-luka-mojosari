@@ -849,3 +849,13 @@ form .button {
         margin: 40px auto 56px;
     }
 }
+
+
+/* Placeholder Foto */
+.static-placeholder, .service-placeholder {
+    background: var(--teal);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 160px;
+    padding: 0 !important;
+}

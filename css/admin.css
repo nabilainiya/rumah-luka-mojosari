@@ -335,3 +335,11 @@ dialog .outline {
 [role="status"] {
     overflow-wrap: anywhere;
 }
+
+/* Kelola Layanan */
+#seed-services {
+    margin-top: 12px;
+}
+#service-status {
+    margin-top: 16px;
+}

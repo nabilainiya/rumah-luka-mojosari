@@ -7,6 +7,7 @@
         <link href="../css/style.css" rel="stylesheet">
         <script defer src="../js/components.js"></script>
         <script defer src="../js/reservation.js"></script>
+        <script type="module" src="../js/visitor-data.js"></script>
     </head>
     <body class="page-reservasi">
 
@@ -54,15 +55,8 @@
                     <label for="service">Layanan Perawatan</label>
                     <div class="field">
                         <img alt="" class="icon" src="../assets/icons/reservasi-layanan.png">
-                        <select id="service" required>
-                            <option value="">Pilih layanan</option>
-                            <option>Luka Gangren</option>
-                            <option>Luka Dicubitus</option>
-                            <option>Luka Pasca Operasi</option>
-                            <option>Luka Kanker</option>
-                            <option>Luka Bakar</option>
-                            <option>Luka Pasca Amputasi</option>
-                            <option>Luka Kecelakaan</option>
+                        <select id="service" required disabled>
+                            <option value="">Memuat layanan...</option>
                         </select>
                     </div>
                     <button class="button outline" type="submit">
