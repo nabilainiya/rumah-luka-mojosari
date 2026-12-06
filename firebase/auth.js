@@ -1,28 +1,46 @@
 import { auth, db } from "./firebase-config.js";
+
 import {
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-export { auth };
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+
+/* Memverifikasi email dan password admin */
 export function loginAdmin(email, password) {
-  return signInWithEmailAndPassword(auth, email, password);
+    return signInWithEmailAndPassword(auth, email, password);
 }
 
+
+/* Mengakhiri sesi login admin */
 export function logoutAdmin() {
-  return signOut(auth);
+    return signOut(auth);
 }
 
+
+/* Memantau perubahan status login pengguna */
 export function watchAuth(callback) {
-  return onAuthStateChanged(auth, callback);
+    return onAuthStateChanged(auth, callback);
 }
 
-/* Hak Admin */
+
+/* Memeriksa UID dan role pengguna pada collection admins */
 export async function isAdmin(user) {
-  if (!user) return false;
-  const snap = await getDoc(doc(db, "admins", user.uid));
-  return snap.exists() && snap.data().role === "admin";
+
+    if (!user) {
+        return false;
+    }
+
+    const snap = await getDoc(
+        doc(db, "admins", user.uid)
+    );
+
+    return snap.exists()
+        && snap.data().role === "admin";
 }
