@@ -17,7 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const phone = value('phone');
         const selectedDate = value('date');
         const time = value('time');
-        const service = value('service');
+        const serviceSelect = document.getElementById('service');
+
+        const service = serviceSelect.value
+            ? serviceSelect.selectedOptions[0].textContent.trim()
+            : '';
 
         if (!name || !phone || !selectedDate || !time || !service) {
             alert('Mohon lengkapi seluruh formulir reservasi.');
