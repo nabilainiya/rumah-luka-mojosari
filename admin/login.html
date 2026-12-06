@@ -6,7 +6,7 @@
     <title>Login | Admin Rumah Luka Mojosari</title>
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/admin-responsive.css">
-    <script src="../js/components.js" defer></script>
+    <script type="module" src="../js/admin-auth.js"></script>
 </head>
 <body>
     <main class="login">
@@ -17,8 +17,8 @@
             <input id="email" type="email" autocomplete="username" required>
             <label for="password">Password</label>
             <input id="password" type="password" autocomplete="current-password" required>
-            <p id="login-status" role="status"></p>
-            <button class="primary" type="submit">Masuk</button>
+            <p id="login-status" role="status">Memuat Firebase...</p>
+            <button class="primary" type="submit" disabled>Masuk</button>
             <a href="../index.html">Kembali ke website</a>
         </form>
     </main>

@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="../css/admin.css">
         <link rel="stylesheet" href="../css/admin-responsive.css">
         <script src="../js/components.js" defer></script>
-        <script type="module" src="../js/admin-layanan.js"></script>
+        <script type="module" src="../js/admin-auth.js"></script>
     </head>
 
     <body>
@@ -17,7 +17,8 @@
             <main>
                 <h1>Kelola Layanan</h1>
                 <p>Atur informasi layanan perawatan luka.</p>
-                <button class="primary" id="add-service" type="button"><img src="../assets/icons/admin-tambah.png" alt="">Tambah Layanan</button>
+                <button class="primary" id="add-service" type="button" disabled><img src="../assets/icons/admin-tambah.png" alt="">Tambah Layanan</button>
+                <button class="outline" id="seed-services" type="button" hidden>Isi 7 Layanan Awal</button>
                 <p id="service-status" role="status"></p>
                 <section id="service-list" class="service-list"></section>
 
@@ -25,7 +26,7 @@
                     <form id="service-form">
                         <h2 id="dialog-title">Tambah Layanan</h2>
                         <label for="service-name">Nama Layanan</label>
-                        <input id="service-name" required maxlength="120">
+                        <input id="service-name" required maxlength="100">
                         <label for="service-description">Deskripsi Layanan</label>
                         <textarea id="service-description" rows="4" required maxlength="2000"></textarea>
                         <label for="service-order">Urutan</label>
@@ -37,8 +38,6 @@
                     </form>
                 </dialog>
             </main>
-
-            <div id="admin-navigation"></div>
         </div>
     </body>
 </html>
