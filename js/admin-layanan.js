@@ -1,6 +1,6 @@
+import { getServiceIcon } from './service-icons.js';
 import { watchServices, addService, updateService, deleteService, seedServices } from '../firebase/firestore.js';
 
-/* Data Layanan Awal */
 const initialServices = [
     {
         "name": "Luka Gangren",
@@ -46,7 +46,6 @@ const initialServices = [
     }
 ];
 
-
 /* Kelola Layanan */
 export function initServices() {
     const byId = id => document.getElementById(id);
@@ -58,17 +57,19 @@ export function initServices() {
     const add = byId('add-service');
     let data = [];
     let editing = null;
+    let saving = false;
     add.disabled = true;
     status.textContent = 'Memuat layanan...';
 
     function openForm(item) {
+        if (saving) return;
         editing = item?.id ?? null;
         form.reset();
         byId('dialog-title').textContent = editing ? 'Edit Layanan' : 'Tambah Layanan';
         byId('service-name').value = item?.name ?? '';
         byId('service-description').value = item?.description ?? '';
         byId('service-order').value = item?.order ?? Math.max(0, ...data.map(x => Number(x.order) || 0)) + 1;
-        byId('service-active').checked = item?.isActive !== false;
+        byId('service-active').checked = item ? item.isActive === true : true;
         byId('form-status').textContent = '';
         dialog.showModal();
     }
@@ -83,9 +84,10 @@ export function initServices() {
             <button class="outline" type="button"><img src="../assets/icons/admin-edit.png" alt="">Edit</button>
             <button class="danger" type="button"><img src="../assets/icons/admin-hapus.png" alt="">Hapus</button>
         </div>`;
+        article.querySelector('.service-icon').src = getServiceIcon(item.name);
         article.querySelector('h3').textContent = item.name;
         article.querySelector('p').textContent = item.description;
-        article.querySelector('small').textContent = `Urutan ${item.order ?? '-'} · ${item.isActive === false ? 'Nonaktif' : 'Aktif'}`;
+        article.querySelector('small').textContent = `Urutan ${item.order ?? '-'} · ${item.isActive === true ? 'Aktif' : 'Nonaktif'}`;
         article.querySelector('.outline').onclick = () => openForm(item);
         article.querySelector('.danger').onclick = async event => {
             if (!confirm(`Hapus layanan ${item.name}?`)) return;
@@ -97,9 +99,15 @@ export function initServices() {
     }
 
     add.onclick = () => openForm();
-    byId('cancel-service').onclick = () => dialog.close();
+    byId('cancel-service').onclick = () => {
+        if (!saving) dialog.close();
+    };
+    dialog.oncancel = event => {
+        if (saving) event.preventDefault();
+    };
     form.onsubmit = async event => {
         event.preventDefault();
+        if (saving) return;
         const value = {
             name: byId('service-name').value.trim(),
             description: byId('service-description').value.trim(),
@@ -108,6 +116,7 @@ export function initServices() {
         };
         if (!value.name || !value.description || !Number.isInteger(value.order) || value.order < 1) return;
         const button = form.querySelector('[type="submit"]');
+        saving = true;
         button.disabled = true;
         byId('form-status').textContent = 'Menyimpan...';
         try {
@@ -115,7 +124,10 @@ export function initServices() {
             else await addService(value);
             dialog.close();
         } catch (error) { byId('form-status').textContent = error.code || error.message; }
-        finally { button.disabled = false; }
+        finally {
+            saving = false;
+            button.disabled = false;
+        }
     };
     seed.onclick = async () => {
         if (!confirm('Isi database kosong dengan tujuh layanan awal?')) return;
