@@ -102,6 +102,7 @@ rumah-luka-mojosari/
 ├── firebase.json
 ├── .firebaserc
 ├── .gitignore
+├── PROSES.md
 ├── AI-LOG.md
 └── README.md
 ```
@@ -142,10 +143,10 @@ Checklist berikut digunakan untuk pengujian akhir sebelum pengumpulan atau publi
 
 Checklist ini merupakan rencana verifikasi, bukan klaim bahwa seluruh pengujian telah berhasil. Pemeriksaan statis sebelumnya belum menggantikan pengujian browser dan Firebase aktif.
 
-## 11. Dokumentasi penggunaan AI
+## 7. Dokumentasi penggunaan AI
 ChatGPT digunakan sebagai alat bantu pengembangan, penjelasan teknis, revisi UI, debugging, dan audit kode. Riwayat prompt, jawaban AI, serta evaluasi dan perubahan mahasiswa didokumentasikan dalam [AI-LOG.md](AI-LOG.md). Keputusan desain, pembagian tugas, dan evaluasi hasil tetap dilakukan oleh kelompok.
 
-## 12. Penutup
+## 8. Penutup
 Proyek ini dikembangkan sebagai bagian dari mata kuliah Pemrograman Web untuk membantu Rumah Luka Mojosari menyediakan informasi layanan dan akses reservasi secara digital. Website menggabungkan desain responsif, pengelolaan katalog terpusat, dan integrasi layanan eksternal dengan tetap membatasi akses pengelolaan kepada administrator.
 
 **Kelompok 11 — Nabila, Aurelia, dan Vincent**
