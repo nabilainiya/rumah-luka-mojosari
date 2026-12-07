@@ -5,23 +5,22 @@
         <meta content="width=device-width, initial-scale=1" name="viewport">
         <title>Reservasi | Rumah Luka Mojosari</title>
         <link href="../css/style.css" rel="stylesheet">
+        <link rel="stylesheet" href="../css/responsive.css">
         <script defer src="../js/components.js"></script>
         <script defer src="../js/reservation.js"></script>
         <script type="module" src="../js/visitor-data.js"></script>
+        <link rel="icon" href="../assets/icons/navbar-icon.png" type="image/png">
     </head>
     <body class="page-reservasi">
-
         <!-- Header -->
         <div id="header"></div>
         <main>
-
             <!-- Judul Halaman -->
             <section class="heading">
                 <span class="tag">RESERVASI</span>
                 <h1>Reservasi Perawatan</h1>
                 <p>Ajukan janji perawatan dengan mudah di sini.</p>
             </section>
-
             <!-- Formulir Reservasi -->
             <section class="form-card">
                 <h2>Formulir Reservasi</h2>
@@ -59,14 +58,11 @@
                             <option value="">Memuat layanan...</option>
                         </select>
                     </div>
-                    <button class="button outline" type="submit">
-                        <img alt="" class="icon" src="../assets/images/navbar-whatsapp.png">
-                        WhatsApp Now
-                    </button>
+                    <button class="button outline" type="submit" disabled><img alt="" class="icon" src="../assets/images/navbar-whatsapp.png"> WhatsApp Now</button>
                 </form>
+                <p class="reservation-note">Data formulir diteruskan ke WhatsApp klinik untuk konfirmasi. Reservasi belum terkonfirmasi sebelum mendapat balasan.</p>
             </section>
         </main>
-
         <!-- Footer -->
         <div id="footer"></div>
     </body>

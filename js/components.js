@@ -44,7 +44,29 @@ function toggleMenu(buttonId, menuId) {
 }
 
 window.componentsReady = (async () => {
-    await Promise.all(['header', 'footer', 'cta', 'admin-header', 'admin-navigation'].map(mountComponent));
+    await Promise.all(['header', 'footer', 'cta', 'admin-header'].map(mountComponent));
     toggleMenu('menu-toggle', 'navigation');
     toggleMenu('account-toggle', 'account-menu');
+    setupAdminPreview();
 })();
+
+/* Menampilkan akses kembali saat website dibuka dari dashboard admin */
+function setupAdminPreview() {
+    const back = document.getElementById('admin-return');
+    if (!back) return;
+
+    const url = new URL(location.href);
+    if (url.searchParams.get('preview') !== 'admin') return;
+
+    // Penanda preview bukan bukti autentikasi; dashboard tetap memakai admin guard.
+    back.hidden = false;
+    document.querySelectorAll('a[href]').forEach(link => {
+        const destination = new URL(link.href, location.href);
+        if (destination.origin !== projectRoot.origin ||
+            !destination.pathname.startsWith(projectRoot.pathname) ||
+            destination.pathname.startsWith(new URL('admin/', projectRoot).pathname)) return;
+        if (!destination.pathname.endsWith('.html') && !destination.pathname.endsWith('/')) return;
+        destination.searchParams.set('preview', 'admin');
+        link.href = destination.href;
+    });
+}

@@ -13,10 +13,8 @@ import {
 
 export { db };
 
-
 /* Membuat referensi ke collection services pada Firestore */
 const services = collection(db, "services");
-
 
 /* Membaca dan memantau perubahan data layanan secara realtime */
 export function watchServices(callback, onError) {
@@ -50,21 +48,17 @@ export function watchServices(callback, onError) {
     );
 }
 
-
 /* Menambahkan dokumen layanan baru ke Firestore */
 export const addService = data =>
     addDoc(services, data);
-
 
 /* Memperbarui layanan berdasarkan document ID */
 export const updateService = (id, data) =>
     updateDoc(doc(services, id), data);
 
-
 /* Menghapus layanan berdasarkan document ID */
 export const deleteService = id =>
     deleteDoc(doc(services, id));
-
 
 /* Memasukkan data layanan awal apabila database masih kosong */
 export async function seedServices(data) {

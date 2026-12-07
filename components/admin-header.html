@@ -1,15 +1,11 @@
 <header class="admin-header">
     <div class="admin-bar">
-        <a href="admin/index.html">
-            <img class="logo" src="assets/images/navbar-logo.png" alt="Rumah Luka Mojosari">
-        </a>
-        <button class="account" id="account-toggle" aria-label="Menu admin" aria-expanded="false">
-            <img src="assets/icons/admin-akun.png" alt="">
-        </button>
+        <a href="admin/index.html"><img class="logo" src="assets/images/navbar-logo.png" alt="Rumah Luka Mojosari"></a>
+        <button class="account" type="button" id="account-toggle" aria-controls="account-menu" aria-label="Menu admin" aria-expanded="false"><img src="assets/icons/admin-akun.png" alt=""></button>
         <nav id="account-menu" hidden>
             <a href="admin/index.html">Dashboard</a>
             <a href="admin/layanan.html">Kelola Layanan</a>
-            <a href="index.html">Lihat Website</a>
+            <a href="index.html?preview=admin">Lihat Website</a>
             <button id="logout" type="button">Logout</button>
         </nav>
     </div>

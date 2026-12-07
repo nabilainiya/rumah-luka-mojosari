@@ -11,24 +11,20 @@ import {
     getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-
 /* Memverifikasi email dan password admin */
 export function loginAdmin(email, password) {
     return signInWithEmailAndPassword(auth, email, password);
 }
-
 
 /* Mengakhiri sesi login admin */
 export function logoutAdmin() {
     return signOut(auth);
 }
 
-
 /* Memantau perubahan status login pengguna */
 export function watchAuth(callback) {
     return onAuthStateChanged(auth, callback);
 }
-
 
 /* Memeriksa UID dan role pengguna pada collection admins */
 export async function isAdmin(user) {

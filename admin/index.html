@@ -8,12 +8,11 @@
         <link rel="stylesheet" href="../css/admin-responsive.css">
         <script src="../js/components.js" defer></script>
         <script type="module" src="../js/admin-auth.js"></script>
+        <link rel="icon" href="../assets/icons/navbar-icon.png" sizes="32x32" type="image/png">
     </head>
-
     <body>
         <p id="auth-status" role="status">Memeriksa akses admin...</p>
         <div id="admin-shell" hidden>
-
             <div id="admin-header"></div>
             <main>
                 <section class="dashboard-heading">
@@ -23,11 +22,15 @@
                 <section class="dashboard-grid">
                     <a class="dashboard-card" href="layanan.html">
                         <img src="../assets/icons/admin-layanan.png" alt="">
-                        <span>Kelola Layanan</span>
+                        <div>
+                            <h2>Kelola Layanan</h2>
+                            <p>Tambah, edit, dan atur layanan klinik.</p>
+                        </div>
+                        <span class="dashboard-arrow" aria-hidden="true">→</span>
                     </a>
                 </section>
+                <a class="outline preview-link" href="../index.html?preview=admin">Lihat Website</a>
             </main>
         </div>
     </body>
-
 </html>

@@ -1,17 +1,20 @@
 /* Font */
+
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 
 /* Variables */
+
 :root {
     --teal: #11696b;
     --green: #175644;
     --ink: #162520;
-    --muted: #697d74;
+    --muted: #50665c;
     --line: #e0e8e4;
     --soft: #e1eee8;
 }
 
 /* Global */
+
 * {
     box-sizing: border-box;
 }
@@ -19,7 +22,8 @@
 body {
     margin: 0;
     width: 100%;
-    background: #ffffff;
+    background: linear-gradient(155deg, #d9ede4, #f5faf7 44%, #d8ebe5);
+    min-height: 100vh;
     color: var(--ink);
     font-family: "Poppins", Arial, sans-serif;
     font-size: 14px;
@@ -82,6 +86,7 @@ main {
 }
 
 /* Header */
+
 .header {
     width: 100%;
     background: #ffffff;
@@ -136,6 +141,7 @@ main {
 }
 
 /* Navigation */
+
 nav {
     position: absolute;
     top: 100%;
@@ -151,8 +157,10 @@ nav {
 
 nav a {
     display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
+    padding: 7px 12px;
+    margin: 4px 0;
+    border-radius: 7px;
+    transition: background-color .18s, color .18s;
 }
 
 nav a:hover,
@@ -161,18 +169,22 @@ nav a[aria-current="page"] {
     color: var(--green);
 }
 
-/* Profil - Heading */
+/* Judul Halaman */
 .heading {
     width: 100%;
-    max-width: 650px;
+    max-width: 100%;
     margin: 16px auto 32px;
+    padding: 26px 0;
+    background: transparent;
+    border: none;
     text-align: center;
 }
 
 .tag {
     display: inline-block;
-    background: var(--soft);
-    color: var(--green);
+    background: var(--green);
+    color: white;
+    transform: uppercase;
     padding: 4px 14px;
     margin-bottom: 12px;
     border-radius: 20px;
@@ -187,6 +199,7 @@ nav a[aria-current="page"] {
 }
 
 /* Profil - About */
+
 .about {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -217,6 +230,7 @@ nav a[aria-current="page"] {
 }
 
 /* Profil - Keunggulan & Komitmen */
+
 .group {
     margin: 48px 0;
     text-align: center;
@@ -251,8 +265,9 @@ nav a[aria-current="page"] {
 }
 
 .feature-icon {
-    width: 48px;
-    height: 48px;
+    width: 76px;
+    height: auto;
+    align-self: stretch;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -267,12 +282,13 @@ nav a[aria-current="page"] {
 }
 
 /* Cta */
+
 .cta {
     width: 100%;
     padding: 28px 24px;
     margin-top: 24px;
     background-color: var(--teal);
-    background-image: url("../assets/icons/cta-banner.png");
+    background-image: url("../assets/icons/CTA Banner.png");
     background-repeat: no-repeat;
     background-position: right top;
     background-size: 100px auto;
@@ -311,6 +327,7 @@ nav a[aria-current="page"] {
 }
 
 /* Footer */
+
 footer {
     width: 100%;
     padding: 32px 24px;
@@ -378,177 +395,8 @@ footer hr {
     font-size: 11px;
 }
 
-/* Responsive - Tablet 768Px Ke Atas */
-@media (min-width: 768px) {
-    main {
-        padding: 40px 32px;
-    }
-
-    .heading h1 {
-        font-size: 36px;
-    }
-
-    .heading p {
-        font-size: 16px;
-    }
-
-    .about {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: center;
-        gap: 32px;
-        text-align: left;
-    }
-
-    .features {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .cta {
-        padding: 32px;
-    }
-
-    .cta .button {
-        max-width: 320px;
-    }
-
-    nav {
-        left: auto;
-        min-width: 240px;
-    }
-}
-
-/* Responsive - Desktop 1024Px Ke Atas */
-@media (min-width: 1024px) {
-    /* Global */
-    main {
-        padding: 48px 40px;
-    }
-
-    h1 {
-        font-size: 42px;
-    }
-
-    h2 {
-        font-size: 30px;
-    }
-
-    h3 {
-        font-size: 16px;
-    }
-
-    /* Header */
-    .nav-wrap {
-        min-height: 88px;
-        padding: 16px 40px;
-    }
-
-    .logo {
-        width: 120px;
-    }
-
-    /* Profil Heading */
-    .heading {
-        margin-bottom: 56px;
-    }
-
-    .heading h1 {
-        font-size: 42px;
-    }
-
-    .heading p {
-        font-size: 17px;
-    }
-
-    /* Profil About */
-    .about {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: center;
-        gap: 48px;
-        margin-bottom: 64px;
-    }
-
-    .about p {
-        font-size: 15px;
-    }
-
-    /* Keunggulan Dan Komitmen */
-    .group {
-        margin: 64px 0;
-    }
-
-    .group h2 {
-        margin-bottom: 28px;
-    }
-
-    .features {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
-    }
-
-    .feature {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 28px;
-        gap: 16px;
-    }
-
-    .feature-icon {
-        width: 60px;
-        height: 60px;
-    }
-
-    .feature p {
-        font-size: 14px;
-    }
-
-    /* Cta */
-    .cta {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        column-gap: 40px;
-        padding: 40px;
-    }
-
-    .cta h2 {
-        font-size: 28px;
-    }
-
-    .cta p {
-        margin-bottom: 0;
-    }
-
-    .cta .button {
-        grid-column: 2;
-        grid-row: 1 / 3;
-        justify-self: end;
-        max-width: 320px;
-        font-size: 14px;
-    }
-
-    /* Footer */
-    footer {
-        padding: 48px 40px 32px;
-    }
-
-    .brand img {
-        width: 120px;
-    }
-
-    .brand strong {
-        font-size: 16px;
-    }
-
-    address p {
-        font-size: 14px;
-    }
-
-    .copyright {
-        font-size: 12px;
-    }
-}
-
 /* Beranda */
+
 .hero {
     display: grid;
     gap: 24px;
@@ -596,6 +444,7 @@ footer hr {
 }
 
 /* Layanan */
+
 .services {
     display: grid;
     gap: 18px;
@@ -624,6 +473,7 @@ footer hr {
 }
 
 /* Reservasi */
+
 .form-card {
     padding: 22px;
     max-width: 560px;
@@ -677,33 +527,8 @@ form .button {
     border-radius: 10px;
 }
 
-@media (min-width: 768px) {
-    .hero {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        align-items: center;
-        gap: 32px;
-    }
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .hero .button {
-        max-width: 340px;
-    }
-
-    .services {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-}
-
-@media (min-width: 1024px) {
-    .services {
-        grid-template-columns: repeat(3,minmax(0,1fr));
-    }
-}
-
 /* Google Testimoni */
+
 .page-testimoni .google-reviews {
     width: 100%;
     min-width: 0;
@@ -711,6 +536,7 @@ form .button {
 }
 
 /* Google Maps Dan Kontak */
+
 .page-lokasi .location-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -775,6 +601,7 @@ form .button {
 }
 
 /* Reservasi */
+
 .page-reservasi .form-card {
     padding: 21px;
 }
@@ -798,64 +625,209 @@ form .button {
     height: 30px;
 }
 
-/* Mobile 360Px */
-@media (max-width: 360px) {
-    .page-lokasi .map-container {
-        height: 280px;
-    }
+/* Hero Beranda: foto utuh dan gradasi hijau */
 
-    .page-lokasi .location-info {
-        padding: 20px;
-    }
-
-    .page-lokasi .location-icon {
-        width: 40px;
-        height: 40px;
-    }
+.hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(to right, #0c413a, #10564e 42%, #11696b);
+    color: white;
 }
 
-/* Tablet */
-@media (min-width: 768px) {
-    .page-lokasi .map-container {
-        height: 420px;
-    }
+/* Foto Klinik pada Hero Beranda */
 
-    .page-testimoni .google-reviews {
-        margin: 32px auto 40px;
-    }
-
-    .page-reservasi .form-card {
-        padding: 32px;
-    }
+.hero-photo {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: stretch;
 }
 
-/* Desktop */
-@media (min-width: 1024px) {
-    .page-lokasi .location-layout {
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-        align-items: stretch;
-    }
-
-    .page-lokasi .map-container {
-        height: 100%;
-        min-height: 420px;
-    }
-
-    .page-lokasi .location-info {
-        padding: 28px;
-    }
-
-    .page-testimoni .google-reviews {
-        margin: 40px auto 56px;
-    }
-}
-
-
-/* Placeholder Foto */
-.static-placeholder, .service-placeholder {
-    background: var(--teal);
+.hero-photo img {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    min-height: 160px;
-    padding: 0 !important;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+.hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 55%, #10564e 100%);
+    pointer-events: none;
+}
+
+.hero-content {
+    min-width: 0;
+    padding: 28px 22px;
+}
+
+.hero .tag {
+    background: #d9ede4;
+    color: #175644;
+}
+
+.hero h1 span {
+    display: block;
+    color: #e0f4eb;
+}
+
+.hero p {
+    color: #f0f8f5;
+    margin: 16px 0 24px;
+}
+
+.hero-actions {
+    display: grid;
+    gap: 12px;
+    max-width: 330px;
+}
+
+.hero .button {
+    min-width: 0;
+    margin: 0;
+}
+
+.hero .primary {
+    background: white;
+    color: var(--green);
+}
+
+.hero .outline {
+    background: #e1eee8;
+    color: var(--green);
+    border-color: #e1eee8;
+}
+
+.hero .button .icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    object-fit: contain;
+}
+
+.hero .button span {
+    min-width: 0;
+}
+
+/* Ilustrasi dekoratif, terpisah dari ikon komitmen */
+
+.about-decoration {
+    position: relative;
+    min-width: 0;
+}
+
+.decoration-icon {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #f5faf7;
+    border: 1px solid #d9e9df;
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.about .about-art {
+    object-fit: contain;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    height: auto;
+}
+
+.feature, .form-card, .service-card, .page-lokasi .location-info {
+    background: #fbfdfb;
+}
+
+.page-beranda .feature-icon {
+    width: 76px;
+    height: auto;
+}
+
+.service-illustration {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #d7ece3, #b8dcd7);
+    min-height: 140px;
+    padding: 24px;
+}
+
+.service-card > .service-illustration {
+    padding: 24px;
+}
+
+.service-illustration img {
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+}
+
+.admin-return {
+    color: var(--green);
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #11696b;
+    outline-offset: 3px;
+}
+
+/* Ikon Kontak Footer */
+
+address .icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+}
+
+/* Informasi Reservasi */
+
+.reservation-note {
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+/* Interaksi dan ukuran elemen */
+
+@media (hover: hover) {
+    .primary:hover {
+        background: var(--green);
+    }
+
+    .hero .button:hover {
+        background: #cce5d9;
+        color: var(--green);
+    }
+
+    .outline:hover, .white:hover {
+        background: var(--soft);
+    }
+}
+
+.service-card, .service-card > div, .form-card, .field, .cta, .button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.field input[type="date"], .google-reviews iframe {
+    max-width: 100%;
 }
