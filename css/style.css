@@ -87,6 +87,13 @@ main {
 
 /* Header */
 
+/* Sticky Header Wrapper */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
 .header {
     width: 100%;
     background: #ffffff;
@@ -281,6 +288,23 @@ nav a[aria-current="page"] {
     margin-top: 4px;
 }
 
+/* Feature & Commitment Hover */
+
+.feature,
+.commitment-card {
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.feature:hover,
+.commitment-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(30, 75, 60, 0.12);
+    border-color: rgba(48, 91, 75, 0.3);
+}
+
 /* Cta */
 
 .cta {
@@ -456,6 +480,19 @@ footer hr {
     overflow: hidden;
     box-shadow: 0 14px 30px #183e2910;
     background: white;
+}
+
+/* Service Card Hover Animation */
+.service-card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 35px rgba(30, 75, 60, 0.16);
+    z-index: 2;
 }
 
 .service-card .visual {
@@ -831,3 +868,23 @@ address .icon {
 .field input[type="date"], .google-reviews iframe {
     max-width: 100%;
 }
+
+
+/* Page Load Animation */
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: pageFadeIn 0.8s ease-out both;
+}
+

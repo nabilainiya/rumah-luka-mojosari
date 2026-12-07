@@ -88,9 +88,16 @@ main {
 
 /* Admin Header */
 
+#admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
 .admin-header {
     background: white;
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
 }
 
 .admin-bar {
@@ -453,4 +460,21 @@ dialog .outline {
 .preview-link {
     width: fit-content;
     margin: 20px auto 0;
+}
+
+
+/* Page Load Animation */
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: pageFadeIn 0.8s ease-out both;
 }
