@@ -1,0 +1,91 @@
+/* Menggunakan Firestore Security Rules versi 2 */
+rules_version = '2';
+
+service cloud.firestore {
+
+    /* Menerapkan aturan keamanan pada dokumen Firestore */
+    match /databases/{database}/documents {
+
+        /* Memeriksa apakah pengguna sudah login, memiliki UID
+           yang terdaftar pada collection admins, dan memiliki
+           role sebagai administrator */
+        function isAdmin() {
+            return request.auth != null
+                && exists(
+                    /databases/$(database)/documents/admins/$(request.auth.uid)
+                )
+                && get(
+                    /databases/$(database)/documents/admins/$(request.auth.uid)
+                ).data.role == "admin";
+        }
+
+
+        /* Memvalidasi data layanan sebelum proses tambah atau edit
+           agar data yang disimpan sesuai dengan struktur database */
+        function validService() {
+            let d = request.resource.data;
+
+            /* Nama layanan harus berupa string,
+               tidak kosong, dan maksimal 100 karakter */
+            return d.name is string
+                && d.name.size() > 0
+                && d.name.size() <= 100
+
+                /* Deskripsi harus berupa string,
+                   tidak kosong, dan maksimal 2000 karakter */
+                && d.description is string
+                && d.description.size() > 0
+                && d.description.size() <= 2000
+
+                /* Urutan layanan harus berupa bilangan bulat
+                   dengan nilai minimal 1 */
+                && d.order is int
+                && d.order >= 1
+
+                /* Status layanan harus berupa boolean
+                   untuk menentukan apakah layanan ditampilkan */
+                && d.isActive is bool;
+        }
+
+
+        /* Mengatur hak akses terhadap collection services */
+        match /services/{id} {
+
+            /* Semua pengguna dapat membaca data layanan
+               tanpa harus melakukan login */
+            allow read: if true;
+
+            /* Hanya administrator yang dapat menambahkan
+               dan memperbarui layanan dengan data yang valid */
+            allow create, update:
+                if isAdmin() && validService();
+
+            /* Hanya administrator yang dapat menghapus layanan */
+            allow delete: if isAdmin();
+        }
+
+
+        /* Mengatur hak akses terhadap collection admins */
+        match /admins/{uid} {
+
+            /* Pengguna yang sudah login hanya dapat membaca
+               dokumen admin dengan UID miliknya sendiri */
+            allow get: if request.auth != null
+                && request.auth.uid == uid;
+
+            /* Pengguna tidak dapat melihat seluruh daftar admin */
+            allow list: if false;
+
+            /* Akun admin tidak dapat ditambahkan, diubah,
+               atau dihapus melalui website */
+            allow write: if false;
+        }
+
+
+        /* Menolak seluruh akses terhadap collection lain
+           yang tidak memiliki aturan akses khusus */
+        match /{document=**} {
+            allow read, write: if false;
+        }
+
+    }
